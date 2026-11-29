@@ -2,7 +2,7 @@
 
 > 원본 시트의 `화면 ID` 열이 비어 있어 이번 이관 때 새로 부여했다. Figma 프레임 이름은 `[화면 ID] 화면명` 으로 맞춘다.
 > `유형`: Full = 전체 화면, BS = 바텀시트, Modal, Toast
-> `하단 탭`: 표시 / 숨김 / ⚠️(미정, Q-002)
+> `하단 탭`: 표시 / 숨김. 전체 화면 카드 추가·편집 페이지는 숨김 (Q-002 결정)
 
 | 화면 ID | 화면명 | 유형 | 하단 탭 | spec | Figma |
 |---|---|---|---|---|---|
@@ -41,9 +41,8 @@
 | `CARD-CONVERT` | 일정 전환 확인 | BS | ⚠️ | 004 | |
 | `CARD-CONVERT-MANUAL` | 마감일·소요시간 입력 (전환용) | BS | ⚠️ | 004 | |
 | **항목 추가·편집** | | | | | |
-| `ADD-SHEET` | 일정·할 일 추가 바텀시트 | BS | ⚠️ | 004 | |
-| `EDIT-CARD` | 일정·할 일 편집 | Full | 숨김 (제안) | 004 | |
-| `EDIT-TAG` | 태그 바텀시트 | BS | 숨김 | 004 | |
+| `EDIT-CARD` | 일정·할 일 추가·편집 | Full | 숨김 | 004 | |
+| `EDIT-TAG` | 개인 태그 바텀시트 | BS | 숨김 | 004 | |
 | `EDIT-DATETIME` | 날짜/시간 바텀시트 | BS | 숨김 | 004 | |
 | `EDIT-TIME-UNSET` | 시간 미설정 일정 확인 | Modal | 숨김 | 004 | |
 | `EDIT-LOCATION` | 위치 바텀시트 | BS | 숨김 | 004 | |
@@ -55,7 +54,7 @@
 | `COND-SLEEP-INPUT` | 수면 측정 | Full | ⚠️ | 006 | |
 | **AI** | | | | | |
 | `COND-REC` | 할 일 추천 (AI 진입 방식 Q-093) | BS | ⚠️ | 007 | |
-| `AI-MAIN` | AI 채팅 메인 | Full | 표시 | 미정 (Q-093) | |
+| `AI-MAIN` | AI 탭 메인 (오늘 일정 현황) | Full | 표시 | 002, 003 | |
 | **설정** | | | | | |
 | `SET-MAIN` | 설정 메인 | Full | 표시 | 009 | |
 | `SET-ACCOUNT` | 계정 정보 수정 | Full | ⚠️ | 009 | |
@@ -74,11 +73,12 @@ flowchart LR
   %% 기존 개인화 단계와 새 단계의 결합 순서는 Q-095
   ONB-RECOVERY --> ONB-SLEEP-ZONE --> ONB-ACTIVITY --> ONB-TRANSPORT
   ONB-SLEEP-WAKE --> ONB-CALENDAR-IMPORT --> ONB-AI-TUTORIAL
-  ONB-AI-TUTORIAL -.->|전체 완료 흐름 Q-095, Q-097| HOME-EMPTY
+  ONB-AI-TUTORIAL -->|온보딩 완료| AI-MAIN
   HOME-EMPTY -.->|최초 1회| HOME-NOTI-PERMISSION
   탭 내비게이션 --> 일정 / 할 일 / AI / 리포트 / 설정
-  일정·할 일 탭의 추가 진입점: Q-094
-  ADD-SHEET -->|일정 카드 등록하기| EDIT-CARD
+  일정 탭과 할 일 탭의 추가 버튼은 각각 일정·할 일을 기본값으로 `EDIT-CARD`를 연다. (Q-001, Q-002)
+  일정 탭 추가 버튼 -->|기본 종류=일정| EDIT-CARD
+  할 일 탭 추가 버튼 -->|기본 종류=할 일| EDIT-CARD
   HOME-EMPTY -->|일정 추가 유도 카드| EDIT-CARD
   EDIT-CARD -->|완료| CARD-DETAIL-PIN
   CARD-LIST --> CARD-DETAIL-PIN & CARD-DETAIL-QUEUE

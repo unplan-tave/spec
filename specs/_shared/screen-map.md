@@ -22,6 +22,9 @@
 | `ONB-SLEEP-ZONE` | 수면 시간별 컨디션 | Full | 숨김 | 002 | |
 | `ONB-ACTIVITY` | 하루 활동 패턴 | Full | 숨김 | 002 | |
 | `ONB-TRANSPORT` | 선호 이동방식 | Full | 숨김 | 002 | |
+| `ONB-SLEEP-WAKE` | 취침·기상 시각 입력 | Full | 숨김 | 002 | |
+| `ONB-CALENDAR-IMPORT` | 기존 일정 데이터 불러오기 선택 | Full | 숨김 | 002 | |
+| `ONB-AI-TUTORIAL` | AI 채팅 일정 생성 튜토리얼 | Full | 숨김 | 002 | |
 | **일정** | | | | | |
 | `HOME-MAIN` | 일정 탭 (일간/주간/월간) | Full | 표시 | 003 | |
 | `HOME-EMPTY` | 일정 탭 초기 상태 | Full | 표시 | 003 | |
@@ -67,7 +70,11 @@ flowchart LR
   AUTH-LOGIN --> AUTH-DONE
   AUTH-DONE -->|온보딩 미완료| ONB-WELCOME
   AUTH-DONE -.->|온보딩 완료, 기본 탭 미정(Q-093)| HOME-MAIN
-  ONB-WELCOME --> ONB-INTRO-QUEUE --> ONB-INTRO-PIN --> ONB-INTRO-PERSONAL --> ONB-RECOVERY --> ONB-SLEEP-ZONE --> ONB-ACTIVITY --> ONB-TRANSPORT --> HOME-EMPTY
+  ONB-WELCOME --> ONB-INTRO-QUEUE --> ONB-INTRO-PIN --> ONB-INTRO-PERSONAL
+  %% 기존 개인화 단계와 새 단계의 결합 순서는 Q-095
+  ONB-RECOVERY --> ONB-SLEEP-ZONE --> ONB-ACTIVITY --> ONB-TRANSPORT
+  ONB-SLEEP-WAKE --> ONB-CALENDAR-IMPORT --> ONB-AI-TUTORIAL
+  ONB-AI-TUTORIAL -.->|전체 완료 흐름 Q-095, Q-097| HOME-EMPTY
   HOME-EMPTY -.->|최초 1회| HOME-NOTI-PERMISSION
   탭 내비게이션 --> 일정 / 할 일 / AI / 리포트 / 설정
   일정·할 일 탭의 추가 진입점: Q-094

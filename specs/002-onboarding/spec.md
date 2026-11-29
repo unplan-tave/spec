@@ -8,7 +8,7 @@
 
 **Input**: 원본 기능명세서 R21~R50, R58, IA R7~R12
 
-**관련 화면**: `ONB-WELCOME`, `ONB-INTRO-QUEUE`, `ONB-INTRO-PIN`, `ONB-INTRO-PERSONAL`, `ONB-RECOVERY`, `ONB-SLEEP-ZONE`, `ONB-ACTIVITY`, `ONB-TRANSPORT`
+**관련 화면**: `ONB-WELCOME`, `ONB-INTRO-QUEUE`, `ONB-INTRO-PIN`, `ONB-INTRO-PERSONAL`, `ONB-RECOVERY`, `ONB-SLEEP-ZONE`, `ONB-ACTIVITY`, `ONB-TRANSPORT`, `ONB-SLEEP-WAKE`, `ONB-CALENDAR-IMPORT`, `ONB-AI-TUTORIAL`
 
 > ⚠️ 온보딩 단계 구성이 IA와 명세에서 다르다. 이 문서는 **명세 기준**으로 작성했다. [NEEDS CLARIFICATION: Q-010]
 
@@ -21,7 +21,7 @@
 **Acceptance Scenarios**:
 
 1. **Given** 온보딩 미완료 사용자, **When** 로그인을 마치면, **Then** `ONB-WELCOME`("만나서 반가워요!")이 표시된다.
-2. **Given** 앱 소개 화면, **When** 다음으로 넘기면, **Then** `ONB-INTRO-QUEUE`("할 일은 할 일로 담고") → `ONB-INTRO-PIN`("정해진 일정은 일정로") → `ONB-INTRO-PERSONAL`(개인화 추천 안내) 순서로 표시된다.
+2. **Given** 앱 소개 화면, **When** 다음으로 넘기면, **Then** `ONB-INTRO-QUEUE`("할 일은 할 일로 담고") → `ONB-INTRO-PIN`("정해진 시간은 일정으로") → `ONB-INTRO-PERSONAL`(개인화 추천 안내) 순서로 표시된다.
    - 넘기는 방식(버튼/스와이프), 건너뛰기 버튼 유무: [NEEDS CLARIFICATION: Q-060]
 
 ---
@@ -41,6 +41,22 @@
 3. **Given** `ONB-SLEEP-ZONE` 첫 진입, **When** 화면이 열리면, **Then** 기본 구간(위험 0~3h / 부족 3~6h / 적정 6~9h / 과다 9h 초과)과 목표 수면 7시간 30분이 표시되고 확인 버튼이 활성이다.
 4. **Given** `ONB-ACTIVITY`, **When** 수면 시간대가 1시간 이상 설정되지 않았으면, **Then** 확인 버튼이 비활성이다.
 5. **Given** `ONB-TRANSPORT`, **When** 확인 또는 "이동 방식 설정 건너뛰기"를 누르면, **Then** 온보딩 완료가 저장되고 일정 탭 초기 상태(`HOME-EMPTY`)으로 이동한다.
+
+---
+
+### User Story 3 - 기존 일정 데이터와 AI 채팅 체험 (Priority: P1)
+
+사용자는 취침 시각과 기상 시각을 입력하고, 기존 일정 관리 서비스 데이터를 불러올지 선택한 뒤 AI 채팅으로 일정을 생성해 본다.
+
+**Acceptance Scenarios**:
+
+1. **Given** `ONB-SLEEP-WAKE`, **When** 사용자가 취침 시각과 기상 시각을 입력하면, **Then** 두 값이 사용자 개인화 설정에 저장된다. 입력 필수성·기본값·자정 경과 처리: [NEEDS CLARIFICATION: Q-095].
+2. **Given** `ONB-CALENDAR-IMPORT`, **When** 사용자가 기존 일정 관리 서비스를 선택하면, **Then** Google Calendar, Apple Calendar, Apple Reminders 중 여러 서비스를 함께 선택할 수 있다.
+3. **Given** `ONB-CALENDAR-IMPORT`, **When** 사용자가 불러올 서비스가 없다고 선택하면, **Then** '없음'을 선택한 상태로 표시하고 서비스 선택과 동시에 유지하지 않는다.
+4. **Given** 하나 이상의 서비스를 선택한 상태, **When** 화면에 계속 불러오기 선택 항목이 표시되면, **Then** 사용자는 체크박스로 향후에도 데이터를 계속 불러올지 선택할 수 있다. 기본 체크 상태와 권한·동기화 동작: [NEEDS CLARIFICATION: Q-096].
+5. **Given** `ONB-AI-TUTORIAL`, **When** 사용자가 AI 채팅으로 일정 생성을 체험하면, **Then** AI 채팅에서 일정을 생성하는 튜토리얼을 제공한다. 완료·건너뛰기·생성 결과 저장 기준: [NEEDS CLARIFICATION: Q-097].
+
+새 단계와 기존 개인화 단계의 결합 순서: [NEEDS CLARIFICATION: Q-095].
 
 ---
 
@@ -90,7 +106,23 @@
 
 - **FR-ONB-040**: 도보, 자전거, 대중교통, 자동차 중 복수 선택·해제할 수 있어야 한다. (R48)
   - 0개 선택 상태에서 확인 버튼 활성 여부: [NEEDS CLARIFICATION: Q-063]
-- **FR-ONB-041**: 확인 또는 "이동 방식 설정 건너뛰기"를 누르면 온보딩 완료를 저장하고 `HOME-EMPTY`로 이동해야 한다. (R49, R50, R57)
+- ~~**FR-ONB-041**: 확인 또는 "이동 방식 설정 건너뛰기"를 누르면 온보딩 완료를 저장하고 `HOME-EMPTY`로 이동해야 한다. (R49, R50, R57)~~ (2026-11-29, #96) 온보딩 완료 단계가 새로 추가되어 완료 시점과 진입 화면을 새 요구사항으로 정의한다.
+
+**취침·기상 시각** (`ONB-SLEEP-WAKE`)
+
+- **FR-ONB-052**: 사용자가 취침 시각과 기상 시각을 온보딩에서 입력할 수 있어야 한다. 필수 여부, 기본값, 자정 경과 처리와 기존 개인화 단계와의 순서는 [NEEDS CLARIFICATION: Q-095].
+
+**일정 데이터 불러오기** (`ONB-CALENDAR-IMPORT`)
+
+- **FR-ONB-053**: 기존 일정 관리 서비스를 Google Calendar, Apple Calendar, Apple Reminders 중에서 복수 선택할 수 있어야 하며, 불러올 서비스가 없는 경우 '없음'을 선택할 수 있어야 한다.
+- **FR-ONB-054**: 하나 이상의 서비스를 선택한 경우, 향후에도 해당 서비스 데이터를 계속 불러올지 선택하는 체크박스를 제공해야 한다. 체크 기본값, 권한 요청, 데이터 범위 및 동기화 규칙은 [NEEDS CLARIFICATION: Q-096].
+- **FR-ONB-055**: '없음' 선택과 서비스 선택은 동시에 유지될 수 없어야 한다.
+
+**AI 채팅 일정 생성 튜토리얼** (`ONB-AI-TUTORIAL`)
+
+- **FR-ONB-056**: 온보딩에서 AI 채팅을 사용해 일정을 생성해 보는 튜토리얼을 제공해야 한다.
+- **FR-ONB-057**: 튜토리얼 완료·건너뛰기 조건, 생성 결과의 저장·수정과 온보딩 완료 시점은 [NEEDS CLARIFICATION: Q-097].
+- **FR-ONB-058**: 새 단계와 기존 개인화 단계의 전체 순서는 [NEEDS CLARIFICATION: Q-095].
 
 **공통**
 
@@ -108,8 +140,8 @@
 
 ## Success Criteria *(mandatory)*
 
-- **SC-ONB-001**: 기본값을 그대로 쓰는 사용자는 회복 방법 1개 선택 + 수면 시간대 입력만으로 온보딩을 마칠 수 있다.
-- **SC-ONB-002**: 온보딩에서 입력한 모든 값이 설정 탭에서 동일하게 보인다.
+- **SC-ONB-001**: 온보딩을 마친 사용자는 취침 시각·기상 시각 입력, 기존 일정 데이터 불러오기 선택(또는 없음), AI 채팅 일정 생성 튜토리얼을 경험한다. 각 단계의 건너뛰기·완료 판정은 [NEEDS CLARIFICATION: Q-095, Q-097].
+- **SC-ONB-002**: 온보딩에서 입력한 개인화 값과 외부 일정 불러오기 선택은 설정에서 확인할 수 있다. 설정에서 연결·지속 불러오기를 관리하는 범위는 [NEEDS CLARIFICATION: Q-096].
 
 ## Assumptions
 
@@ -118,5 +150,6 @@
 ## Changelog
 
 - 2026-11-29: 온보딩 앱 소개에서 일정·할 일 용어 사용 (#96)
+- 2026-11-29: 취침·기상 입력, 기존 일정 데이터 불러오기, AI 채팅 튜토리얼 반영 (#96)
 - 2026-11-29: 온보딩 완료 후 일정 탭 용어 반영 (#96)
 - 2026-11-24: 원본 스프레드시트에서 이관 (Draft)

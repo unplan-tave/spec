@@ -14,16 +14,15 @@
 | `AUTH-TERMS-PRIVACY` | 개인정보 수집 및 이용약관 | BS | 숨김 | 001 | |
 | `AUTH-DONE` | 로그인 완료 | Full | 숨김 | 001 | |
 | **온보딩** | | | | | |
-| `ONB-WELCOME` | 환영 | Full | 숨김 | 002 | |
-| `ONB-INTRO-QUEUE` | 할 일 소개 | Full | 숨김 | 002 | |
-| `ONB-INTRO-PIN` | 일정 소개 | Full | 숨김 | 002 | |
-| `ONB-INTRO-PERSONAL` | 개인화 추천 안내 | Full | 숨김 | 002 | |
+| `ONB-AI-MSG-1` | AI 온보딩 소개 메시지 1 | Full | 숨김 | 002 | |
+| `ONB-AI-MSG-2` | AI 온보딩 소개 메시지 2 | Full | 숨김 | 002 | |
 | `ONB-RECOVERY` | 컨디션 회복 방법 | Full | 숨김 | 002 | |
 | `ONB-SLEEP-ZONE` | 수면 시간별 컨디션 | Full | 숨김 | 002 | |
 | `ONB-ACTIVITY` | 하루 활동 패턴 | Full | 숨김 | 002 | |
 | `ONB-TRANSPORT` | 선호 이동방식 | Full | 숨김 | 002 | |
 | `ONB-SLEEP-WAKE` | 취침·기상 시각 입력 | Full | 숨김 | 002 | |
-| `ONB-CALENDAR-IMPORT` | 기존 일정 데이터 불러오기 선택 | Full | 숨김 | 002 | |
+| `ONB-CALENDAR-IMPORT` | 기존 일정 관리 앱 선택 | Full | 숨김 | 002 | |
+| `ONB-CALENDAR-CONTINUE` | 데이터 계속 불러오기 선택 | Full | 숨김 | 002 | |
 | `ONB-AI-TUTORIAL` | AI 채팅 일정 생성 튜토리얼 | Full | 숨김 | 002 | |
 | **일정** | | | | | |
 | `HOME-MAIN` | 일정 탭 (일간/주간/월간) | Full | 표시 | 003 | |
@@ -67,12 +66,13 @@ flowchart LR
   AUTH-SPLASH -->|로그인 필요| AUTH-LOGIN
   AUTH-SPLASH -.->|로그인됨 + 온보딩 완료, 기본 탭 미정(Q-093)| HOME-MAIN
   AUTH-LOGIN --> AUTH-DONE
-  AUTH-DONE -->|온보딩 미완료| ONB-WELCOME
+  AUTH-DONE -->|온보딩 미완료| ONB-AI-MSG-1
   AUTH-DONE -.->|온보딩 완료, 기본 탭 미정(Q-093)| HOME-MAIN
-  ONB-WELCOME --> ONB-INTRO-QUEUE --> ONB-INTRO-PIN --> ONB-INTRO-PERSONAL
+  ONB-AI-MSG-1 -->|다음 버튼| ONB-AI-MSG-2
   %% 기존 개인화 단계와 새 단계의 결합 순서는 Q-095
   ONB-RECOVERY --> ONB-SLEEP-ZONE --> ONB-ACTIVITY --> ONB-TRANSPORT
-  ONB-SLEEP-WAKE --> ONB-CALENDAR-IMPORT --> ONB-AI-TUTORIAL
+  ONB-SLEEP-WAKE --> ONB-CALENDAR-IMPORT -->|서비스 선택 시| ONB-CALENDAR-CONTINUE --> ONB-AI-TUTORIAL
+  ONB-CALENDAR-IMPORT -.->|서비스 미선택| ONB-AI-TUTORIAL
   ONB-AI-TUTORIAL -->|온보딩 완료| AI-MAIN
   HOME-EMPTY -.->|최초 1회| HOME-NOTI-PERMISSION
   탭 내비게이션 --> 일정 / 할 일 / AI / 리포트 / 설정

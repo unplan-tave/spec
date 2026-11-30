@@ -65,10 +65,10 @@
 ```mermaid
 flowchart LR
   AUTH-SPLASH -->|로그인 필요| AUTH-LOGIN
-  AUTH-SPLASH -.->|로그인됨 + 온보딩 완료, 기본 탭 미정(Q-093)| HOME-MAIN
+  AUTH-SPLASH -->|로그인됨 + 온보딩 완료| AI-MAIN
   AUTH-LOGIN --> AUTH-DONE
   AUTH-DONE -->|온보딩 미완료| ONB-AI-MSG-1
-  AUTH-DONE -.->|온보딩 완료, 기본 탭 미정(Q-093)| HOME-MAIN
+  AUTH-DONE -->|온보딩 완료| AI-MAIN
   ONB-AI-MSG-1 -->|다음 버튼| ONB-AI-MSG-2
   ONB-AI-MSG-2 --> ONB-SLEEP-WAKE --> ONB-CALENDAR-IMPORT -->|서비스 선택 시| ONB-CALENDAR-CONTINUE --> ONB-AI-TUTORIAL
   ONB-CALENDAR-IMPORT -.->|서비스 미선택| ONB-AI-TUTORIAL

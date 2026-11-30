@@ -1,4 +1,4 @@
-# Feature Specification: 할 일 (전체 목록 · 아이젠하워 매트릭스 · 검색)
+# Feature Specification: 할 일 (전체 보기 · 우선순위 매트릭스 · 개인 태그별 보기 · 검색)
 
 **Feature Branch**: `005-card-list`
 
@@ -12,23 +12,23 @@
 
 ## User Scenarios & Testing *(mandatory)*
 
-### User Story 1 - 할 일 전체 목록과 아이젠하워 매트릭스 보기 (Priority: P1)
+### User Story 1 - 할 일 전체 보기와 우선순위 매트릭스 보기 (Priority: P1)
 
 **Acceptance Scenarios**:
 
-1. **Given** 할 일이 있는 사용자, **When** 할 일 탭을 열면, **Then** 전체 할 일을 목록 또는 아이젠하워 매트릭스 보기로 확인할 수 있다.
+1. **Given** 할 일이 있는 사용자, **When** 할 일 탭을 열면, **Then** 큐 카드인 할 일만 전체 보기 또는 우선순위 매트릭스 보기로 확인할 수 있다.
 2. **Given** 할 일 목록, **When** 보면, **Then** 할 일 제목, 지정한 마감 정보, 소요 시간, 컨디션 태그와 개인 태그가 보인다.
-3. **Given** 아이젠하워 매트릭스, **When** 보면, **Then** 할 일이 중요도와 긴급도 조합에 맞춰 배치된다.
+3. **Given** 우선순위 매트릭스, **When** 보면, **Then** 할 일이 중요도와 긴급도 조합에 맞춰 배치된다.
 4. **Given** 진행도가 완료인 할 일, **When** 보면, **Then** 제목에 취소선이 있다.
 5. **Given** 할 일이 하나도 없음, **When** 들어오면, **Then** 빈 상태를 표시한다. 세부 표시는 [NEEDS CLARIFICATION: Q-090].
 
 ---
 
-### User Story 2 - 할 일로 좁혀 보기 (Priority: P1)
+### User Story 2 - 개인 태그별 할 일 보기 (Priority: P1)
 
 **Acceptance Scenarios**:
 
-1. **Given** 할 일 탭, **When** 컨디션 태그 필터를 적용하면, **Then** 선택한 컨디션 태그를 가진 할 일만 표시된다.
+1. **Given** 할 일 탭, **When** 개인 태그를 선택하면, **Then** 선택한 태그가 지정된 할 일만 표시된다.
 2. **Given** 할 일 탭, **When** 필터·검색을 적용하면, **Then** 결과 범위와 빈 상태를 알 수 있다. 세부 규칙은 [NEEDS CLARIFICATION: Q-090].
 3. **Given** 만든 개인 태그가 없음, **When** 개인 태그 칩을 열면, **Then** 드롭다운에 항목이 없다.
 
@@ -94,7 +94,7 @@
 
 - **SC-LIST-001**: 할 일 탭의 전체 목록과 아이젠하워 매트릭스가 같은 할 일 집합을 보여준다.
 
-## Changelog
+## Changelog\n\n- 2026-11-30: 할 일 탭의 우선순위 매트릭스 용어와 개인 태그별 보기 반영
 
 - 2026-11-30: 카드리스트 필터의 세션 유지 반영 (#76)
 

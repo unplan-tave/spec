@@ -32,7 +32,7 @@
 | `HOME-MEMO` | 날짜별 메모 | BS | ⚠️ | 003 | |
 | `NOTI-LIST` | 알림 페이지 | Full | 숨김 | 008 | |
 | **할 일** | | | | | |
-| `CARD-LIST` | 할 일 메인 (전체 목록·아이젠하워 매트릭스) | Full | 표시 | 005 | |
+| `CARD-LIST` | 할 일 탭 (전체 보기·우선순위 매트릭스·개인 태그별 보기) | Full | 표시 | 005 | |
 | `CARD-SEARCH` | 할 일 검색 | Full | ⚠️ | 005 | |
 | `CARD-DETAIL-PIN` | 일정 상세 | Full | ⚠️ | 004 | |
 | `CARD-DETAIL-QUEUE` | 할 일 상세 | Full | ⚠️ | 004 | |

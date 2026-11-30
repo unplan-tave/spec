@@ -53,7 +53,8 @@
 | `COND-SLEEP-INPUT` | 수면 측정 | Full | ⚠️ | 006 | |
 | **AI** | | | | | |
 | `COND-REC` | 할 일 추천 (AI 진입 방식 Q-093) | BS | ⚠️ | 007 | |
-| `AI-MAIN` | AI 탭 메인 (오늘 일정 현황) | Full | 표시 | 002, 003 | |
+| `AI-MAIN` | AI 채팅 탭 (오늘 일정 현황 · 주요 기능 프롬프트) | Full | 표시 | 002, 003 | |
+| `AI-CHAT-NEW` | AI 채팅 새 대화 | Full | 숨김 | 003 | |
 | **설정** | | | | | |
 | `SET-MAIN` | 설정 메인 | Full | 표시 | 009 | |
 | `SET-ACCOUNT` | 계정 정보 수정 | Full | ⚠️ | 009 | |
@@ -82,6 +83,7 @@ flowchart LR
   CARD-LIST --> CARD-DETAIL-PIN & CARD-DETAIL-QUEUE
   CARD-DETAIL-QUEUE --> CARD-REC-TIME --> CARD-CONVERT --> CARD-DETAIL-PIN
   COND-MAIN --> COND-HISTORY
+  AI-MAIN -->|새 대화 버튼| AI-CHAT-NEW
   AI-MAIN --> COND-REC (Q-093)
   COND-HISTORY --> COND-ENERGY & COND-SLEEP-INPUT
 ```

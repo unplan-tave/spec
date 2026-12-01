@@ -47,7 +47,7 @@
 - **FR-NOTI-004**: 알림 항목에 표시하는 정보(종류, 제목, 시각, 읽음 여부), 정렬, 빈 상태: [NEEDS CLARIFICATION: Q-035]
 - **FR-NOTI-005**: 알림 항목을 누르면 이동하는 화면: [NEEDS CLARIFICATION: Q-035]
 - **FR-NOTI-006**: 알림 보관 기간, 삭제 기능: [NEEDS CLARIFICATION: Q-035]
-- **FR-NOTI-007**: 홈 알림 버튼에 안 읽은 알림 표시(배지) 여부: [NEEDS CLARIFICATION: Q-087]
+- **FR-NOTI-007**: 읽지 않은 알림이 있으면 알림 아이콘에 배지를 표시한다. (Q-087)
 
 **푸시 알림 종류** (모두 [NEEDS CLARIFICATION: Q-035])
 
@@ -66,5 +66,7 @@
 - **Notification**: `specs/_shared/domain-model.md`
 
 ## Changelog
+
+- 2026-11-30: 읽지 않은 알림 배지 표시 반영 (#86)
 
 - 2026-11-24: 원본 스프레드시트에서 이관 (Draft)

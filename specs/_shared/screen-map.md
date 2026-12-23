@@ -25,16 +25,16 @@
 | `ONB-CALENDAR-CONTINUE` | 데이터 계속 불러오기 선택 | Full | 숨김 | 002 | |
 | `ONB-AI-TUTORIAL` | AI 채팅 일정 생성 튜토리얼 | Full | 숨김 | 002 | |
 | **홈** | | | | | |
-| `HOME` | 홈 대시보드 | Full | ⚠️ (Q-098) | 001, 002, 003 | |
+| `HOME` | 홈 대시보드 | Full | ⚠️ (Q-098) | 001, 002, 003 | [프레임](https://www.figma.com/design/jMT5EeslV5aJqUZ3hPXvzu/TAVE--Unplan-?node-id=6444-76791) |
 | **일정** | | | | | |
-| `PIN` | 일정 탭 (일간/주간/월간) | Full | 표시 | 003 | |
+| `PIN` | 일정 탭 (일간/주간/월간) | Full | 표시 | 003 | [프레임](https://www.figma.com/design/jMT5EeslV5aJqUZ3hPXvzu/TAVE--Unplan-?node-id=5826-55622) |
 | `HOME-EMPTY` | 일정 탭 초기 상태 | Full | 표시 | 003 | |
 | `HOME-NOTI-PERMISSION` | 알림 허용 안내 | Modal | ⚠️ | 003 | |
 | `HOME-DATE-PICKER` | 날짜 선택 달력 | BS | ⚠️ | 003 | |
 | `HOME-MEMO` | 날짜별 메모 | BS | ⚠️ | 003 | |
 | `NOTI-LIST` | 알림 페이지 | Full | 숨김 | 008 | |
 | **할 일** | | | | | |
-| `QUEUE` | 할 일 탭 (전체 보기·우선순위 매트릭스·개인 태그별 보기) | Full | 표시 | 005 | |
+| `QUEUE` | 할 일 탭 (전체 보기·우선순위 매트릭스·개인 태그별 보기) | Full | 표시 | 005 | [프레임](https://www.figma.com/design/jMT5EeslV5aJqUZ3hPXvzu/TAVE--Unplan-?node-id=5795-54414) |
 | `CARD-SEARCH` | 할 일 검색 | Full | ⚠️ | 005 | |
 | `CARD-DETAIL-PIN` | 일정 상세 | Full | ⚠️ | 004 | |
 | `CARD-DETAIL-QUEUE` | 할 일 상세 | Full | ⚠️ | 004 | |
@@ -55,7 +55,7 @@
 | `COND-SLEEP-INPUT` | 수면 측정 | Full | ⚠️ | 006 | |
 | **AI** | | | | | |
 | `COND-REC` | 할 일 추천 (AI 진입 방식 Q-093) | BS | ⚠️ | 007 | |
-| `AI-CHAT` | AI 채팅 탭 (오늘 일정 현황 · 주요 기능 프롬프트) | Full | 표시 | 003 | |
+| `AI-CHAT` | AI 채팅 탭 (오늘 일정 현황 · 주요 기능 프롬프트) | Full | 표시 | 003 | [프레임](https://www.figma.com/design/jMT5EeslV5aJqUZ3hPXvzu/TAVE--Unplan-?node-id=6355-64244) |
 | `AI-CHAT-NEW` | AI 채팅 새 대화 | Full | 숨김 | 003 | |
 | **설정** | | | | | |
 | `SET-MAIN` | 설정 메인 | Full | 표시 | 009 | |

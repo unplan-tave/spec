@@ -55,7 +55,7 @@
 | `COND-SLEEP-INPUT` | 수면 측정 | Full | ⚠️ | 006 | |
 | **AI** | | | | | |
 | `COND-REC` | 할 일 추천 (AI 진입 방식 Q-093) | BS | ⚠️ | 007 | |
-| `AI-CHAT` | AI 채팅 탭 (오늘 일정 현황 · 주요 기능 프롬프트) | Full | 표시 | 003 | [프레임](https://www.figma.com/design/jMT5EeslV5aJqUZ3hPXvzu/TAVE--Unplan-?node-id=6355-64244) |
+| `AI-CHAT` | AI 채팅 탭 (오늘 일정 현황 · 주요 기능 프롬프트) | Full | 표시 | 003, 010 | [프레임](https://www.figma.com/design/jMT5EeslV5aJqUZ3hPXvzu/TAVE--Unplan-?node-id=6355-64244) |
 | `AI-CHAT-NEW` | AI 채팅 새 대화 | Full | 숨김 | 003 | |
 | **설정** | | | | | |
 | `SET-MAIN` | 설정 메인 | Full | 표시 | 009 | |

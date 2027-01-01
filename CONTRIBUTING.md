@@ -80,6 +80,7 @@ flowchart LR
 | 007-recommendation | `REC` | FR-REC-020 |
 | 008-notification | `NOTI` | FR-NOTI-010 |
 | 009-settings | `SET` | FR-SET-030 |
+| 010-chat-crud | `CHAT` | FR-CHAT-001 |
 
 약어 하나는 spec 하나에만 씁니다 (CI가 검사합니다).
 

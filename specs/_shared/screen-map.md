@@ -59,13 +59,15 @@
 | **AI** | | | | | |
 | `COND-REC` | 할 일 추천 (AI 진입 방식 Q-093) | BS | ⚠️ | 007 | |
 | `AI-CHAT` | AI 채팅 탭 (오늘 일정 현황 · 주요 기능 프롬프트) | Full | 표시 | 003 | [프레임](https://www.figma.com/design/jMT5EeslV5aJqUZ3hPXvzu/TAVE--Unplan-?node-id=6355-64244) |
-| `AI-CHAT-NEW` | AI 채팅 새 대화 | Full | 숨김 | 003 | |
+| `AI-CHAT-NEW` | AI 채팅 새 대화 | Full | 숨김 | 003 | [일정 선택 상태](https://www.figma.com/design/jMT5EeslV5aJqUZ3hPXvzu/Unplan?node-id=6447-93153) |
 | **설정** | | | | | |
 | `SET-MAIN` | 설정 메인 | Full | 표시 | 009 | |
 | `SET-ACCOUNT` | 계정 정보 수정 | Full | ⚠️ | 009 | |
 | `SET-PERSONAL-*` | 추천 개인화 하위 화면들 | Full | ⚠️ | 009 | |
 
 홈 대시보드에서는 하단 탭을 표시한다. 홈 자체는 탭 목록에서 제외한다. 다른 탭에서 홈으로 돌아가는 방식은 [NEEDS CLARIFICATION: Q-098 홈 복귀 방식].
+
+`AI-CHAT-NEW`는 대상 없이 시작하거나 일정 또는 할 일이 선택된 상태로 시작할 수 있다. Figma 프레임을 나눌 때는 `[AI-CHAT-NEW] AI 채팅 새 대화 · 일정 선택`, `[AI-CHAT-NEW] AI 채팅 새 대화 · 할 일 선택`으로 표기한다.
 
 ## 화면 이동 그래프 (요약)
 

@@ -30,7 +30,7 @@
 | `HOME-NOTI-PERMISSION` | 알림 허용 안내 | Modal | ⚠️ | 003 | |
 | `HOME-DATE-PICKER` | 날짜 선택 달력 | BS | ⚠️ | 003 | |
 | `HOME-MEMO` | 날짜별 메모 | BS | ⚠️ | 003 | |
-| `NOTI-LIST` | 알림 페이지 | Full | 숨김 | 008 | |
+| `NOTI-LIST` | 알림 페이지 | Full | 숨김 | 008 | [전체](https://www.figma.com/design/jMT5EeslV5aJqUZ3hPXvzu/Unplan?node-id=6450-98805) · [읽지 않음](https://www.figma.com/design/jMT5EeslV5aJqUZ3hPXvzu/Unplan?node-id=6432-71753) · [묶음 펼침](https://www.figma.com/design/jMT5EeslV5aJqUZ3hPXvzu/Unplan?node-id=6611-106254) |
 | **할 일** | | | | | |
 | `CARD-LIST` | 할 일 탭 (전체 보기·우선순위 매트릭스·개인 태그별 보기) | Full | 표시 | 005 | |
 | `CARD-SEARCH` | 할 일 검색 | Full | ⚠️ | 005 | |
@@ -86,4 +86,8 @@ flowchart LR
   AI-MAIN -->|새 대화 버튼| AI-CHAT-NEW
   AI-MAIN --> COND-REC (Q-093)
   COND-HISTORY --> COND-ENERGY & COND-SLEEP-INPUT
+  NOTI-LIST -->|일정 알림| CARD-DETAIL-PIN
+  NOTI-LIST -->|할 일 사전 안내·마감| CARD-DETAIL-QUEUE
+  NOTI-LIST -->|하루 마무리·오늘 일간 보기| COND-MAIN
+  NOTI-LIST -->|추천 일정| HOME[홈 대시보드 · 오늘 할 일 추천]
 ```

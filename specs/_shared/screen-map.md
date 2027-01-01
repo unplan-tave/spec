@@ -25,7 +25,10 @@
 | `ONB-CALENDAR-CONTINUE` | 데이터 계속 불러오기 선택 | Full | 숨김 | 002 | |
 | `ONB-AI-TUTORIAL` | AI 채팅 일정 생성 튜토리얼 | Full | 숨김 | 002 | |
 | **홈** | | | | | |
-| `HOME` | 홈 대시보드 | Full | ⚠️ (Q-098) | 001, 002, 003 | [프레임](https://www.figma.com/design/jMT5EeslV5aJqUZ3hPXvzu/TAVE--Unplan-?node-id=6444-76791) |
+| `HOME` | 홈 대시보드 | Full | 표시 | 001, 002, 003 | [프레임](https://www.figma.com/design/jMT5EeslV5aJqUZ3hPXvzu/TAVE--Unplan-?node-id=6444-76791) · [날짜별 메모](https://www.figma.com/design/jMT5EeslV5aJqUZ3hPXvzu/Unplan?node-id=6445-81571) · [날짜 변경](https://www.figma.com/design/jMT5EeslV5aJqUZ3hPXvzu/Unplan?node-id=6646-84969) |
+| `HOME-EXTEND` | 종료 시간 연장 | BS | 숨김 | 003 | [기본](https://www.figma.com/design/jMT5EeslV5aJqUZ3hPXvzu/Unplan?node-id=6624-107814) · [겹침](https://www.figma.com/design/jMT5EeslV5aJqUZ3hPXvzu/Unplan?node-id=6624-108542) |
+| `HOME-REC-EDIT` | 오늘 할 일 추천 수정 | Modal | 숨김 | 003 | [수정](https://www.figma.com/design/jMT5EeslV5aJqUZ3hPXvzu/Unplan?node-id=6450-96023) · [시간 오류](https://www.figma.com/design/jMT5EeslV5aJqUZ3hPXvzu/Unplan?node-id=6450-97486) |
+| `HOME-SEARCH` | 홈 검색 | Full | 숨김 | 003 | [최근 검색어](https://www.figma.com/design/jMT5EeslV5aJqUZ3hPXvzu/Unplan?node-id=6634-65704) · [빈 상태](https://www.figma.com/design/jMT5EeslV5aJqUZ3hPXvzu/Unplan?node-id=6634-65726) · [결과](https://www.figma.com/design/jMT5EeslV5aJqUZ3hPXvzu/Unplan?node-id=6634-65738) |
 | **일정** | | | | | |
 | `PIN` | 일정 탭 (일간/주간/월간) | Full | 표시 | 003 | [프레임](https://www.figma.com/design/jMT5EeslV5aJqUZ3hPXvzu/TAVE--Unplan-?node-id=5826-55622) |
 | `HOME-EMPTY` | 일정 탭 초기 상태 | Full | 표시 | 003 | |
@@ -62,7 +65,7 @@
 | `SET-ACCOUNT` | 계정 정보 수정 | Full | ⚠️ | 009 | |
 | `SET-PERSONAL-*` | 추천 개인화 하위 화면들 | Full | ⚠️ | 009 | |
 
-홈 대시보드는 하단 탭 목록에 포함되지 않는다. 화면에 하단 탭을 표시할지와 다른 탭에서 홈으로 돌아가는 방식은 [NEEDS CLARIFICATION: Q-098 홈 내비게이션 및 복귀 방식].
+홈 대시보드에서는 하단 탭을 표시한다. 홈 자체는 탭 목록에서 제외한다. 다른 탭에서 홈으로 돌아가는 방식은 [NEEDS CLARIFICATION: Q-098 홈 복귀 방식].
 
 ## 화면 이동 그래프 (요약)
 
@@ -81,6 +84,13 @@ flowchart LR
   탭 내비게이션 --> PIN & QUEUE & AI-CHAT & COND-MAIN & SET-MAIN
   PIN -->|추가 버튼 · 기본 종류=일정| EDIT-CARD
   QUEUE -->|추가 버튼 · 기본 종류=할 일| EDIT-CARD
+  HOME -->|날짜별 메모| HOME-MEMO
+  HOME -->|시간 연장| HOME-EXTEND
+  HOME -->|추천 수정| HOME-REC-EDIT
+  HOME -->|돋보기| HOME-SEARCH
+  HOME -->|알림 아이콘| NOTI-LIST
+  HOME -->|현재 일정 로고| AI-CHAT-NEW
+  HOME -->|일정 수정| CARD-DETAIL-PIN
   HOME-EMPTY -->|일정 추가 유도 카드| EDIT-CARD
   EDIT-CARD -->|완료| CARD-DETAIL-PIN
   QUEUE --> CARD-DETAIL-PIN & CARD-DETAIL-QUEUE
